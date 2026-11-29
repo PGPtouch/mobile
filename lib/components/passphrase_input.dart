@@ -151,7 +151,6 @@ class _PassphraseInputState extends State<PassphraseInput> {
               ),
               child: Text(
                 "${hyphenate(appLocalizations.passphraseInputPrompt)} ${widget.identity.map(appLocalizations.enquote).join(", ")}",
-                textAlign: .justify,
               ),
             ),
             SizedBox(height: 18),

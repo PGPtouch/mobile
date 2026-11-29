@@ -449,10 +449,7 @@ class _BackupCodeOutputState extends State<BackupCodeOutput> {
         mainAxisSize: .min,
         crossAxisAlignment: .center,
         children: [
-          Text(
-            hyphenate(appLocalizations.backupCodeShowPrompt),
-            textAlign: .justify,
-          ),
+          Text(hyphenate(appLocalizations.backupCodeShowPrompt)),
           SizedBox(height: 20),
           Text(
             backupCodeFormatted.toString().trim(),

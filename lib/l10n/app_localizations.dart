@@ -927,7 +927,7 @@ abstract class AppLocalizations {
   /// Content of the confirmation dialog warning that exporting all identities without a backup is insecure
   ///
   /// In en, this message translates to:
-  /// **'Exporting identities in this way is insecure, as anyone who gains access to the exported file can import all your private OpenPGP keys without your consent.\nUse the ‘Export identities as backup’ option for a safer method.'**
+  /// **'Exporting identities in this way is insecure, as anyone who gains access to the exported file can import all your private OpenPGP keys without your consent.\nUse the “Export identities as backup” option for a safer method.'**
   String get settingsExportInsecureDescription;
 
   /// Snackbar message shown when there are no contacts to export

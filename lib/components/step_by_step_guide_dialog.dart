@@ -47,7 +47,7 @@ Future<void> showStepByStepGuideDialog(
         children: [
           if (messageText != null)
             MaterialListTile(
-              title: Text(messageText, textAlign: .justify),
+              title: Text(messageText),
               backgroundStyle: .lightened,
               titleStyle: .text,
             ),

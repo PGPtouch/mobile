@@ -244,26 +244,6 @@ SettingsConfig settings(
               prefs?.setStringList("hkp_key_servers", keys);
             },
           ),
-          SwitchSettingsOption(
-            title: appLocalizations.settingsBetaFeatures,
-            subtitle: appLocalizations.settingsBetaFeaturesDescription,
-            value: prefs?.getBool("beta") ?? false,
-            onChanged: (value) => prefs?.setBool("beta", value),
-          ),
-        ],
-      ),
-      SettingsSection(
-        headline: appLocalizations.settingsMiscellaneous,
-        options: [
-          NavigationSettingsOption(
-            icon: Icon(Icons.upload_outlined),
-            title: appLocalizations.settingsExporting,
-            newScreen: exportingSettings,
-          ),
-        ],
-      ),
-      SettingsSection(
-        options: [
           CustomSettingsOption(
             title: appLocalizations.settingsClearSelectedIdentity,
             subtitle: appLocalizations.settingsClearSelectedIdentityDescription,
@@ -276,79 +256,102 @@ SettingsConfig settings(
             },
             enabled: () => clearSelected() != null,
           ),
+          if (FeatureFlags.client != null)
+            SwitchSettingsOption(
+              title: appLocalizations.settingsBetaFeatures,
+              subtitle: appLocalizations.settingsBetaFeaturesDescription,
+              value: prefs?.getBool("beta") ?? false,
+              onChanged: (value) => prefs?.setBool("beta", value),
+            ),
         ],
       ),
       SettingsSection(
+        headline: appLocalizations.settingsMiscellaneous,
         options: [
           NavigationSettingsOption(
-            icon: Icon(Icons.privacy_tip_outlined),
-            title: appLocalizations.settingsPrivacy,
-            newScreen: () => SettingsConfig(
-              title: appLocalizations.settingsPrivacy,
-              sections: [
-                SettingsSection(
-                  options: [
-                    SwitchSettingsOption(
-                      title: appLocalizations.settingsEnableTracking,
-                      subtitle:
-                          appLocalizations.settingsEnableTrackingDescription,
-                      value: ResearchPoint.enabled,
-                      onChanged: (value) {
-                        if (Env.trackKey == null || Env.trackBase == null) {
-                          prefs?.setBool("researchEnabled", false);
-                          return;
-                        }
-                        prefs?.setBool("researchEnabled", value);
-                      },
-                    ),
-                  ],
-                ),
-                SettingsSection(
-                  options: [
-                    CustomSettingsOption(
-                      icon: Icon(Icons.history_edu),
-                      title: appLocalizations.settingsPrivacyPolicy,
-                      onTap: () {
-                        final locale = AppLocalizations.of(context).localeName;
-                        launchUrl(
-                          Uri.parse(
-                            "https://privacy.jhubi1.com/?app=4c2c4490f6164d4db7f399d1c87c18f9&hl=${Uri.encodeQueryComponent(locale)}",
+            icon: Icon(Icons.upload_outlined),
+            title: appLocalizations.settingsExporting,
+            newScreen: exportingSettings,
+          ),
+          ResearchPoint.available
+              ? NavigationSettingsOption(
+                  icon: Icon(Icons.privacy_tip_outlined),
+                  title: appLocalizations.settingsPrivacy,
+                  newScreen: () => SettingsConfig(
+                    title: appLocalizations.settingsPrivacy,
+                    sections: [
+                      SettingsSection(
+                        options: [
+                          SwitchSettingsOption(
+                            title: appLocalizations.settingsEnableTracking,
+                            subtitle: appLocalizations
+                                .settingsEnableTrackingDescription,
+                            value: ResearchPoint.enabled,
+                            onChanged: (value) =>
+                                prefs?.setBool("researchEnabled", value),
                           ),
-                          mode: .inAppBrowserView,
-                        );
-                      },
-                    ),
-                  ],
-                ),
-                if (FeatureFlags.client != null)
-                  SettingsSection(
-                    headline: appLocalizations.settingsFeatureRollout,
-                    options: [
-                      CustomSettingsOption(
-                        title: appLocalizations.settingsFlagNumber,
-                        subtitle: FeatureFlags.targetingKey,
-                        onLongPress: () =>
-                            copyDataInt(context, FeatureFlags.targetingKey),
+                        ],
                       ),
-                      CustomSettingsOption(
-                        icon: Icon(Icons.all_inbox),
-                        title: appLocalizations.settingsOpenClaim,
-                        subtitle: appLocalizations.settingsOpenClaimDescription,
-                        onTap: () {
-                          launchUrl(
-                            Uri.parse(
-                              "https://privacy.jhubi1.com/claim?service=PGPtouch"
-                              "&featureFlagNumber=${Uri.encodeQueryComponent(FeatureFlags.targetingKey)}",
-                            ),
-                            mode: .inAppBrowserView,
-                          );
-                        },
+                      SettingsSection(
+                        options: [
+                          CustomSettingsOption(
+                            icon: Icon(Icons.history_edu),
+                            title: appLocalizations.settingsPrivacyPolicy,
+                            onTap: () {
+                              final locale = AppLocalizations.of(context)
+                                  .localeName;
+                              launchUrl(
+                                Uri.parse(
+                                  "https://privacy.jhubi1.com/?app=4c2c4490f6164d4db7f399d1c87c18f9&hl=${Uri.encodeQueryComponent(locale)}",
+                                ),
+                                mode: .inAppBrowserView,
+                              );
+                            },
+                          ),
+                        ],
+                      ),
+                      SettingsSection(
+                        headline: appLocalizations.settingsFeatureRollout,
+                        options: [
+                          CustomSettingsOption(
+                            title: appLocalizations.settingsFlagNumber,
+                            subtitle: FeatureFlags.targetingKey,
+                            onLongPress: () =>
+                                copyDataInt(context, FeatureFlags.targetingKey),
+                          ),
+                          CustomSettingsOption(
+                            icon: Icon(Icons.all_inbox),
+                            title: appLocalizations.settingsOpenClaim,
+                            subtitle:
+                                appLocalizations.settingsOpenClaimDescription,
+                            onTap: () {
+                              launchUrl(
+                                Uri.parse(
+                                  "https://privacy.jhubi1.com/claim?service=PGPtouch"
+                                  "&featureFlagNumber=${Uri.encodeQueryComponent(FeatureFlags.targetingKey)}",
+                                ),
+                                mode: .inAppBrowserView,
+                              );
+                            },
+                          ),
+                        ],
                       ),
                     ],
                   ),
-              ],
-            ),
-          ),
+                )
+              : CustomSettingsOption(
+                  icon: Icon(Icons.privacy_tip_outlined),
+                  title: appLocalizations.settingsPrivacyPolicy,
+                  onTap: () {
+                    final locale = AppLocalizations.of(context).localeName;
+                    launchUrl(
+                      Uri.parse(
+                        "https://privacy.jhubi1.com/?app=4c2c4490f6164d4db7f399d1c87c18f9&hl=${Uri.encodeQueryComponent(locale)}",
+                      ),
+                      mode: .inAppBrowserView,
+                    );
+                  },
+                ),
           CustomSettingsOption(
             icon: Icon(Icons.info_outline),
             title: appLocalizations.settingsAboutApp,

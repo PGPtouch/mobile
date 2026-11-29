@@ -158,7 +158,6 @@ class _ScreenRunState extends State<ScreenRun> {
                         SizedBox(height: 8),
                         Text(
                           hyphenate(text),
-                          textAlign: .justify,
                           style: textTheme.bodyLarge!.copyWith(
                             color: foregroundColor,
                           ),

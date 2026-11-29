@@ -754,7 +754,7 @@
         "description": "Title of the confirmation dialog warning that exporting all identities without a backup is insecure",
         "context": "Settings screen, exporting settings, confirmation dialog"
     },
-    "settingsExportInsecureDescription": "Exporting identities in this way is insecure, as anyone who gains access to the exported file can import all your private OpenPGP keys without your consent.\nUse the ‘Export identities as backup’ option for a safer method.",
+    "settingsExportInsecureDescription": "Exporting identities in this way is insecure, as anyone who gains access to the exported file can import all your private OpenPGP keys without your consent.\nUse the “Export identities as backup” option for a safer method.",
     "@settingsExportInsecureDescription": {
         "description": "Content of the confirmation dialog warning that exporting all identities without a backup is insecure",
         "context": "Settings screen, exporting settings, confirmation dialog"

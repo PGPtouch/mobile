@@ -189,10 +189,7 @@ class _BackupCodeInputState extends State<BackupCodeInput> {
           mainAxisSize: .min,
           crossAxisAlignment: .center,
           children: [
-            Text(
-              hyphenate(appLocalizations.backupCodeInputPrompt),
-              textAlign: .justify,
-            ),
+            Text(hyphenate(appLocalizations.backupCodeInputPrompt)),
             SizedBox(height: 4),
             AnimatedSize(
               curve: ExpressiveCurves.expressiveEffects.slow,

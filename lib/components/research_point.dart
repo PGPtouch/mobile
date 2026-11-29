@@ -13,13 +13,14 @@ import '../main.dart';
 /// * One event per user-visible action (not per internal state change).
 /// * Property values are strings or numbers; booleans are sent as 0/1.
 class ResearchPoint {
+  static bool get available => Env.trackKey != null && Env.trackBase != null;
   static bool get enabled => prefs?.getBool("researchEnabled") ?? kDebugMode;
 
   static Future<void> trackEvent(
     String eventName, [
     Map<String, Object?>? props,
   ]) async {
-    if (prefs == null || Env.trackKey == null || Env.trackBase == null) return;
+    if (prefs == null) return;
     if (enabled) {
       Aptabase.instance.trackEvent(eventName, _sanitize(props));
     }

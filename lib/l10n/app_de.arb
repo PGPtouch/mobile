@@ -137,7 +137,7 @@
     "settingsExportAllIdentities": "Alle Identitäten",
     "settingsExportAllIdentitiesBackup": "Alle Identitäten als Sicherung",
     "settingsExportInsecureTitle": "Unsicheren Export verwenden?",
-    "settingsExportInsecureDescription": "Das Exportieren von Identitäten auf diese Weise ist unsicher, da jeder, der Zugriff auf die exportierte Datei erhält, alle deine privaten OpenPGP-Schlüssel ohne deine Zustimmung importieren kann.\nVerwende ‚Identitäten als Sicherung exportieren‘ für eine sicherere Methode.",
+    "settingsExportInsecureDescription": "Das Exportieren von Identitäten auf diese Weise ist unsicher, da jeder, der Zugriff auf die exportierte Datei erhält, alle deine privaten OpenPGP-Schlüssel ohne deine Zustimmung importieren kann.\nVerwende „Identitäten als Sicherung exportieren“ für eine sicherere Methode.",
     "settingsExportNoContacts": "Keine Kontakte zum Exportieren.",
     "settingsExportNoIdentities": "Keine Identitäten zum Exportieren.",
     "settingsExportContactsSuccess": "Kontakte erfolgreich exportiert.",

@@ -377,12 +377,21 @@ class KeyStorePgpProvider extends PgpProvider {
 
     if (!parsed.isEncrypted) return true;
 
-    final storedPassphrase = await KeyStoreHandler.instance.getKeyPassphrase(
-      key.fingerprint,
-    );
-    if (storedPassphrase != null && await _unlock(parsed, storedPassphrase)) {
-      return true;
-    }
+    late final String? storedPassphrase;
+    final quickReturn = Future.wait([
+      () async {
+        storedPassphrase = await KeyStoreHandler.instance.getKeyPassphrase(
+          key.fingerprint,
+        );
+        if (storedPassphrase != null &&
+            await _unlock(parsed, storedPassphrase!)) {
+          return true;
+        }
+        return null;
+      }(),
+      Future.delayed(Duration(milliseconds: 200)),
+    ]);
+    if ((await quickReturn)[0] == true) return true;
 
     final userIds = await key.getUserIds(KeyStoreHandler.instance.keyStore!);
     if (!context.mounted) return false;

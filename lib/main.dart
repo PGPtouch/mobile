@@ -405,7 +405,10 @@ class _MainScreenState extends State<MainScreen>
                       children: [
                         Text(key: ValueKey(1), "${appLocalizations.appTitle} "),
                         InkWell(
-                          onTap: () => showVersionDetailsDialog(context),
+                          onTap: () {
+                            if (_navigationBlocked) return;
+                            showVersionDetailsDialog(context);
+                          },
                           borderRadius: BorderRadius.circular(32),
                           child: DecoratedBox(
                             decoration: ShapeDecoration(
@@ -710,31 +713,32 @@ class _MainScreenState extends State<MainScreen>
                     child: LayoutBuilder(
                       builder: (context, constraints) => Stack(
                         children: [
+                          SizedBox.expand(child: runBody),
                           // ...?protocol.nfcAntennaLocations?.map(
                           //   (l) => Align(
-                          //     alignment: Alignment(
-                          //       l.x * 2 - 1,
-                          //       l.y * 2 - 1,
-                          //     ),
-                          //     child: DecoratedBox(
-                          //       decoration: MaterialShapes.cookie6Sided
-                          //           .toShapeDecoration(
-                          //             color: colorScheme.secondaryContainer,
+                          //     alignment: Alignment(l.x * 2 - 1, l.y * 2 - 1),
+                          //     child: Opacity(
+                          //       opacity: 1 / 3,
+                          //       child: DecoratedBox(
+                          //         decoration: ShapeDecoration(
+                          //           color: colorScheme.secondaryContainer,
+                          //           shape: MaterialShapeBorder(
+                          //             shape: MaterialShapes.cookie6Sided,
                           //           ),
-                          //       child: SizedBox.square(
-                          //         dimension: 64,
-                          //         child: Center(
-                          //           child: Icon(
-                          //             Icons.nfc,
-                          //             color:
-                          //                 colorScheme.onSecondaryContainer,
+                          //         ),
+                          //         child: SizedBox.square(
+                          //           dimension: 64,
+                          //           child: Center(
+                          //             child: Icon(
+                          //               Icons.nfc,
+                          //               color: colorScheme.onSecondaryContainer,
+                          //             ),
                           //           ),
                           //         ),
                           //       ),
                           //     ),
                           //   ),
                           // ),
-                          SizedBox.expand(child: runBody),
                         ],
                       ),
                     ),
@@ -828,6 +832,7 @@ Future<void> showVersionDetailsDialog(BuildContext context) {
   final currentBranch = GitBaker.currentBranch;
   return showAlertDialog(
     context: context,
+    icon: Icon(Icons.child_friendly),
     title: appLocalizations.appTitleVersionDetailsDialogTitle,
     content: Text(
       hyphenate(

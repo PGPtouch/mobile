@@ -502,7 +502,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settingsExportInsecureDescription =>
-      'Das Exportieren von Identitäten auf diese Weise ist unsicher, da jeder, der Zugriff auf die exportierte Datei erhält, alle deine privaten OpenPGP-Schlüssel ohne deine Zustimmung importieren kann.\nVerwende ‚Identitäten als Sicherung exportieren‘ für eine sicherere Methode.';
+      'Das Exportieren von Identitäten auf diese Weise ist unsicher, da jeder, der Zugriff auf die exportierte Datei erhält, alle deine privaten OpenPGP-Schlüssel ohne deine Zustimmung importieren kann.\nVerwende „Identitäten als Sicherung exportieren“ für eine sicherere Methode.';
 
   @override
   String get settingsExportNoContacts => 'Keine Kontakte zum Exportieren.';

@@ -502,7 +502,7 @@ Future<bool> showDiscardDialog(BuildContext context) {
     context: context,
     title: appLocalizations.discardDialogTitle,
     content: Text(appLocalizations.discardDialogDescription),
-    promotedActions: {.negative},
+    promotedActions: {.positive},
   );
 }
 
@@ -515,7 +515,7 @@ class _UserIdInputDialog extends StatefulWidget {
 }
 
 class _UserIdInputDialogState extends State<_UserIdInputDialog> {
-  var _showCommentField = false;
+  late var _showCommentField = widget.initialData?.comment != null;
 
   late final _controllerName = TextEditingController(
     text: widget.initialData?.name,
