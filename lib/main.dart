@@ -25,7 +25,7 @@ import 'l10n/app_localizations.dart';
 import 'screens/screen_contacts.dart';
 import 'screens/screen_identities.dart';
 import 'screens/screen_run.dart';
-import 'screens/settings.dart';
+import 'screens/screen_settings.dart';
 
 part 'main.g.dart';
 

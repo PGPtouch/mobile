@@ -1,5 +1,4 @@
-symbols_dir := "build/symbols"
-_obfuscation := "--obfuscate --split-debug-info=" + symbols_dir
+_obfuscation := "--obfuscate --split-debug-info=build/symbols"
 
 # List available recipes
 default:
@@ -37,17 +36,21 @@ clean:
     flutter clean
     flutter pub get
 
-# Build an obfuscated release APK
-build-apk *args: gen
-    flutter build apk --release {{ _obfuscation }} {{ args }}
+# Build a release APK; pass Flutter options after --
+[arg("obfuscation", long, pattern="true|false")]
+build-apk obfuscation="true" *args: gen
+    flutter build apk --release {{ if obfuscation == "true" { _obfuscation } else { "" } }} {{ args }}
 
-# Build an obfuscated release APK per ABI
-build-apk-split *args: gen
-    flutter build apk --release --split-per-abi {{ _obfuscation }} {{ args }}
+# Build a release APK per ABI
+[arg("obfuscation", long, pattern="true|false")]
+build-apk-split obfuscation="true" *args: gen
+    flutter build apk --release --split-per-abi {{ if obfuscation == "true" { _obfuscation } else { "" } }} {{ args }}
 
-# Build an obfuscated release app bundle (Play Store)
-build-aab *args: gen
-    flutter build appbundle --release {{ _obfuscation }} {{ args }}
+# Build a release app bundle (Play Store)
+[arg("obfuscation", long, pattern="true|false")]
+build-aab obfuscation="true" *args: gen
+    flutter build appbundle --release {{ if obfuscation == "true" { _obfuscation } else { "" } }} {{ args }}
 
-# Default Android build: obfuscated release APK
-build *args: (build-apk args)
+# Default Android build: release APK
+[arg("obfuscation", long, pattern="true|false")]
+build obfuscation="true" *args: (build-apk obfuscation args)
