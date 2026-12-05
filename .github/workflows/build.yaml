@@ -27,7 +27,7 @@ jobs:
       - name: Install dependencies
         run: just get
 
-      - name: Configure optional environment
+      - name: Configure environment
         env:
           ENVIRONMENT: ${{ vars.ENVIRONMENT }}
         run: |
@@ -99,3 +99,8 @@ jobs:
           archive: false
           path: build/app/outputs/flutter-apk/PGPtouch.apk
           if-no-files-found: error
+      - name: Upload GitBaker data
+        uses: actions/upload-artifact@v7
+        with:
+          name: GitBaker-Debug
+          path: "**/*gitbaker*"
